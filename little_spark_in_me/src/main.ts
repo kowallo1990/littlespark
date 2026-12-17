@@ -1,3 +1,4 @@
+import { GAME_WIDTH, GAME_HEIGHT } from './js/common';
 import { Boot } from './scenes/Boot';
 import { Game as MainGame } from './scenes/Game';
 import { GameOver } from './scenes/GameOver';
@@ -38,8 +39,8 @@ import { Game, Types } from "phaser";
 
 const config: Types.Core.GameConfig = {
     type: Phaser.AUTO,
-    width: window.innerWidth,
-    height: window.innerHeight,
+    width: GAME_WIDTH,
+    height: GAME_HEIGHT,
     parent: 'game-container',
     backgroundColor: 'black',
     physics: {

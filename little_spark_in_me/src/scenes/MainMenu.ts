@@ -1,3 +1,4 @@
+import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
 import { Scene, GameObjects } from 'phaser';
 
 export class MainMenu extends Scene
@@ -15,18 +16,18 @@ export class MainMenu extends Scene
     create ()
     {
         this.background = this.make.image({
-            x: window.innerWidth/2,
-            y: window.innerHeight/2,
+            x: GAME_WIDTH/2,
+            y: GAME_HEIGHT/2,
             key: 'menu',
             scale : {
-                x: 1 * window.innerWidth/1920,
-                y: 1 * window.innerHeight/1080
+                x: 1,
+                y: 1
             },
         });
 
         this.new = this.make.text({
-            x: window.innerWidth/2,
-            y: window.innerHeight/2,
+            x: GAME_WIDTH/2,
+            y: GAME_HEIGHT/2,
             text: 'New Game',
             origin: { x: 0.5, y: 0.5 },
             style:  {
@@ -61,8 +62,8 @@ export class MainMenu extends Scene
         });
 
         this.controls = this.make.text({
-            x: window.innerWidth/2,
-            y: window.innerHeight/2+60,
+            x: GAME_WIDTH/2,
+            y: GAME_HEIGHT/2+60,
             text: 'Controls',
             origin: { x: 0.5, y: 0.5 },
             style:  {

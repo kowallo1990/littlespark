@@ -1,3 +1,4 @@
+import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
 import { LvlPrototype } from '../LvlPrototype'
 
 export class Lvl20 extends LvlPrototype
@@ -23,26 +24,26 @@ export class Lvl20 extends LvlPrototype
         this.constructTheSceene(500, false)
 
         this.platforms = this.physics.add.staticGroup()
-        this.platforms.create(window.innerWidth/2, window.innerHeight, 'ground_long').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(400), window.innerHeight-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(400), window.innerHeight-this.makeScale(310), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(400), window.innerHeight-this.makeScale(510), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(300), window.innerHeight-this.makeScale(510), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(400), GAME_HEIGHT-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(400), GAME_HEIGHT-this.makeScale(310), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(400), GAME_HEIGHT-this.makeScale(510), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(300), GAME_HEIGHT-this.makeScale(510), 'ground_short').setScale(this.makeScale(1)).refreshBody();
 
-        this.platforms.create(window.innerWidth/2 - this.makeScale(520), window.innerHeight - this.makeScale(90), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(570), window.innerHeight - this.makeScale(190), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(520), window.innerHeight - this.makeScale(290), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(570), window.innerHeight - this.makeScale(390), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2 - this.makeScale(520), window.innerHeight - this.makeScale(490), 'obsticle').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(520), GAME_HEIGHT - this.makeScale(90), 'obsticle').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(570), GAME_HEIGHT - this.makeScale(190), 'obsticle').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(520), GAME_HEIGHT - this.makeScale(290), 'obsticle').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(570), GAME_HEIGHT - this.makeScale(390), 'obsticle').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2 - this.makeScale(520), GAME_HEIGHT - this.makeScale(490), 'obsticle').setScale(this.makeScale(1)).refreshBody();
 
 
-        this.player = this.physics.add.sprite(this.makeScale(100), window.innerHeight - this.makeScale(100), 'player').setScale(this.makeScale(1));
+        this.player = this.physics.add.sprite(this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
         this.makePlayer(this.player)
 
         this.physics.add.collider(this.player, this.platforms);
         this.cursors = this.input.keyboard.createCursorKeys()
 
-        this.kid  = this.physics.add.sprite(window.innerWidth - this.makeScale(100), window.innerHeight - this.makeScale(100), 'player').setScale(this.makeScale(1));
+        this.kid  = this.physics.add.sprite(GAME_WIDTH - this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
         this.makePlayer(this.kid);
         this.physics.add.collider(this.kid, this.platforms);
 
@@ -59,10 +60,10 @@ export class Lvl20 extends LvlPrototype
         this.spikes = this.physics.add.group({
             key: 'spikes',
             repeat: 6,
-            setXY: { x: window.innerWidth/2 + this.makeScale(100), y:  window.innerHeight - this.makeScale(50), stepX: 100 }
+            setXY: { x: GAME_WIDTH/2 + this.makeScale(100), y:  GAME_HEIGHT - this.makeScale(50), stepX: 100 }
         });
 
-        this.spikes.create(window.innerWidth, window.innerHeight - this.makeScale(50), 'spikes').setScale(this.makeScale(1)).refreshBody();
+        this.spikes.create(GAME_WIDTH, GAME_HEIGHT - this.makeScale(50), 'spikes').setScale(this.makeScale(1)).refreshBody();
 
 
         this.physics.add.overlap(this.player, this.spikes, () => {

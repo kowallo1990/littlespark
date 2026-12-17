@@ -1,3 +1,4 @@
+import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
 import { LvlPrototype } from '../LvlPrototype'
 
 export class Lvl3 extends LvlPrototype
@@ -22,17 +23,17 @@ export class Lvl3 extends LvlPrototype
         this.constructTheSceene()
 
         this.platforms = this.physics.add.staticGroup()
-        this.platforms.create(window.innerWidth/2, window.innerHeight, 'ground_long').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2-90, window.innerHeight-this.makeScale(85), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(window.innerWidth/2, window.innerHeight-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2-90, GAME_HEIGHT-this.makeScale(85), 'obsticle').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
 
-        this.player = this.physics.add.sprite(this.makeScale(100), window.innerHeight - this.makeScale(100), 'player').setScale(this.makeScale(1));
+        this.player = this.physics.add.sprite(this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
         this.makePlayer(this.player)
 
         this.physics.add.collider(this.player, this.platforms);
         this.cursors = this.input.keyboard.createCursorKeys()
 
-        this.kid  = this.physics.add.sprite(window.innerWidth - this.makeScale(100), window.innerHeight - this.makeScale(100), 'kid').setScale(this.makeScale(1));
+        this.kid  = this.physics.add.sprite(GAME_WIDTH - this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'kid').setScale(this.makeScale(1));
         this.makePlayer(this.kid);
         this.physics.add.collider(this.kid, this.platforms);
 

@@ -1,5 +1,5 @@
 import { Scene } from 'phaser';
-import { textFade } from '../js/common';
+import { GAME_WIDTH, textFade } from '../js/common';
 
 export class HurtEnemy extends Scene
 {
@@ -34,7 +34,7 @@ export class HurtEnemy extends Scene
 
         setTimeout(() => {
             this.continue = this.make.text({
-                x: window.innerWidth/2,
+                x: GAME_WIDTH/2,
                 y: 700,
                 text: 'Continue',
                 origin: { x: 0.5, y: 0.5 },

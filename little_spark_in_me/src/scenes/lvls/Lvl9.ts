@@ -1,3 +1,4 @@
+import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
 import { LvlPrototype } from '../LvlPrototype'
 
 export class Lvl9 extends LvlPrototype
@@ -25,16 +26,16 @@ export class Lvl9 extends LvlPrototype
         this.constructTheSceene()
 
         this.platforms = this.physics.add.staticGroup()
-        this.platforms.create(window.innerWidth/2, window.innerHeight, 'ground_long').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(450), window.innerHeight - this.makeScale(120), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(650), window.innerHeight - this.makeScale(220), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(850), window.innerHeight - this.makeScale(320), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(1250), window.innerHeight - this.makeScale(420), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(1000), window.innerHeight - this.makeScale(530), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(850), window.innerHeight - this.makeScale(600), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(600), window.innerHeight - this.makeScale(700), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(450), GAME_HEIGHT - this.makeScale(120), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(650), GAME_HEIGHT - this.makeScale(220), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(850), GAME_HEIGHT - this.makeScale(320), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(1250), GAME_HEIGHT - this.makeScale(420), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(1000), GAME_HEIGHT - this.makeScale(530), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(850), GAME_HEIGHT - this.makeScale(600), 'ground_short').setScale(this.makeScale(1)).refreshBody();
+        this.platforms.create(this.makeScale(600), GAME_HEIGHT - this.makeScale(700), 'ground_short').setScale(this.makeScale(1)).refreshBody();
 
-        this.player = this.physics.add.sprite(this.makeScale(100), window.innerHeight - this.makeScale(100), 'player').setScale(this.makeScale(1));
+        this.player = this.physics.add.sprite(this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
         this.makePlayer(this.player)
 
         this.physics.add.collider(this.player, this.platforms);
@@ -70,7 +71,7 @@ export class Lvl9 extends LvlPrototype
 
 
 
-        this.createEnemyBoundaries(this.enemy, this.enemyBlocksLeft, this.enemyBlocksRight, this.makeScale(700), window.innerHeight-this.makeScale(650), this.makeScale(1000), window.innerHeight-this.makeScale(650))
+        this.createEnemyBoundaries(this.enemy, this.enemyBlocksLeft, this.enemyBlocksRight, this.makeScale(700), GAME_HEIGHT-this.makeScale(650), this.makeScale(1000), GAME_HEIGHT-this.makeScale(650))
     }
 
     update() {

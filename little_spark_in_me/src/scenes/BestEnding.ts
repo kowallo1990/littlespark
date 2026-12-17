@@ -1,5 +1,5 @@
 import { Scene } from 'phaser';
-import { textFade } from '../js/common';
+import { GAME_WIDTH, textFade } from '../js/common';
 
 export class BestEnding extends Scene
 {
@@ -36,7 +36,7 @@ export class BestEnding extends Scene
 
         setTimeout(() => {
             this.rest = this.make.text({
-                x: window.innerWidth/2,
+                x: GAME_WIDTH/2,
                 y: 700,
                 text: 'Main menu',
                 origin: { x: 0.5, y: 0.5 },

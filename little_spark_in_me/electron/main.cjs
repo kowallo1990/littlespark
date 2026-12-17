@@ -8,8 +8,11 @@ const devUrl = devArg ? devArg.slice('--dev-url='.length) : null;
 
 function createWindow() {
     const win = new BrowserWindow({
-        width: 1024,
-        height: 768,
+        // 16:9 to match the game's fixed 1920x1080 resolution (no letterbox bars).
+        width: 1280,
+        height: 720,
+        minWidth: 640,
+        minHeight: 360,
         useContentSize: true,
         backgroundColor: '#000000',
         title: 'Little Spark In Me',
@@ -21,6 +24,10 @@ function createWindow() {
             sandbox: true
         }
     });
+
+    // Keep the window 16:9 while resizing; fullscreen on other monitor ratios
+    // is handled by Phaser's Scale.FIT (black bars).
+    win.setAspectRatio(16 / 9);
 
     if (devUrl) {
         win.loadURL(devUrl);

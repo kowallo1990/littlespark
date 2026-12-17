@@ -1,5 +1,5 @@
 import { Scene } from 'phaser';
-import { textFade } from '../js/common';
+import { GAME_WIDTH, textFade } from '../js/common';
 
 export class Choice extends Scene
 {
@@ -38,7 +38,7 @@ export class Choice extends Scene
 
         setTimeout(() => {
             this.rest = this.make.text({
-                x: window.innerWidth/2,
+                x: GAME_WIDTH/2,
                 y: 700,
                 text: 'Rest',
                 origin: { x: 0.5, y: 0.5 },
@@ -88,7 +88,7 @@ export class Choice extends Scene
             });
 
             this.norest = this.make.text({
-                x: window.innerWidth/2,
+                x: GAME_WIDTH/2,
                 y: 800,
                 text: 'No rest',
                 origin: { x: 0.5, y: 0.5 },

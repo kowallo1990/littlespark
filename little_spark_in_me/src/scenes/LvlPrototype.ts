@@ -1,3 +1,4 @@
+import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
 import { Scene } from 'phaser';
 
 export class LvlPrototype extends Scene
@@ -58,12 +59,12 @@ export class LvlPrototype extends Scene
         camera.setBackgroundColor('#fff')
 
         let black = this.make.image({
-            x: window.innerWidth/2,
-            y: window.innerHeight/2,
+            x: GAME_WIDTH/2,
+            y: GAME_HEIGHT/2,
             key: 'dark',
             scale : {
-                x: 1 * window.innerWidth/1920,
-                y: 1 * window.innerHeight/1080
+                x: 1,
+                y: 1
             },
         });
 
@@ -139,6 +140,6 @@ export class LvlPrototype extends Scene
 
 
     makeScale(size: number) {
-        return size * window.innerWidth/1920
+        return size
     }
 }
