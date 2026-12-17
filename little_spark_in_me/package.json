@@ -17,14 +17,20 @@
         "dev": "node log.js dev & vite --config vite/config.dev.mjs",
         "build": "node log.js build & vite build --config vite/config.prod.mjs",
         "dev-nolog": "vite --config vite/config.dev.mjs",
-        "build-nolog": "vite build --config vite/config.prod.mjs"
+        "build-nolog": "vite build --config vite/config.prod.mjs",
+        "electron": "vite build --config vite/config.prod.mjs && electron .",
+        "electron:dev": "concurrently -k -n vite,electron \"vite --config vite/config.dev.mjs\" \"wait-on http://localhost:8080 && electron . --dev-url=http://localhost:8080\""
     },
     "devDependencies": {
+        "concurrently": "^9.2.5",
+        "electron": "^39.8.10",
         "terser": "^5.31.0",
         "typescript": "^5.4.5",
-        "vite": "^5.3.1"
+        "vite": "^5.3.1",
+        "wait-on": "^9.5.1"
     },
     "dependencies": {
         "phaser": "^3.88.2"
-    }
+    },
+    "main": "electron/main.cjs"
 }

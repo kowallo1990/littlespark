@@ -1,0 +1,53 @@
+const { app, BrowserWindow } = require('electron');
+const path = require('path');
+
+// With --dev-url=<url> (npm run electron:dev) load the Vite dev server,
+// otherwise load the production build from dist/.
+const devArg = process.argv.find((arg) => arg.startsWith('--dev-url='));
+const devUrl = devArg ? devArg.slice('--dev-url='.length) : null;
+
+function createWindow() {
+    const win = new BrowserWindow({
+        width: 1024,
+        height: 768,
+        useContentSize: true,
+        backgroundColor: '#000000',
+        title: 'Little Spark In Me',
+        icon: path.join(__dirname, '..', 'public', 'favicon.png'),
+        autoHideMenuBar: true,
+        webPreferences: {
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+        }
+    });
+
+    if (devUrl) {
+        win.loadURL(devUrl);
+    } else {
+        win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+    }
+
+    // F11 toggles fullscreen, F12 opens DevTools.
+    win.webContents.on('before-input-event', (event, input) => {
+        if (input.type !== 'keyDown') return;
+        if (input.key === 'F11') {
+            win.setFullScreen(!win.isFullScreen());
+            event.preventDefault();
+        } else if (input.key === 'F12') {
+            win.webContents.toggleDevTools();
+            event.preventDefault();
+        }
+    });
+}
+
+app.whenReady().then(() => {
+    createWindow();
+    app.on('activate', () => {
+        if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    });
+});
+
+app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
+});
