@@ -38,7 +38,7 @@ export class Lvl17 extends LvlPrototype
         this.makePlayer(this.player)
 
         this.physics.add.collider(this.player, this.platforms);
-        this.cursors = this.input.keyboard.createCursorKeys()
+        this.cursors = this.input.keyboard!.createCursorKeys()
 
         this.kid  = this.physics.add.sprite(GAME_WIDTH - this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'kid').setScale(this.makeScale(1));
         this.makePlayer(this.kid);
@@ -50,7 +50,7 @@ export class Lvl17 extends LvlPrototype
                 rest: this.playerMadeRest,
                 wasOnWeak: this.playerWasOnWeak
             });
-        }, null, this);
+        }, undefined, this);
 
         //enemy
         this.enemy = this.createEnemy({
@@ -66,7 +66,7 @@ export class Lvl17 extends LvlPrototype
                 usedSpark: this.playerUsedSpark,
                 rest: this.playerMadeRest,
             });
-        }, null, this);
+        }, undefined, this);
 
 
 

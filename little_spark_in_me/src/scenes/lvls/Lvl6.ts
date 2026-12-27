@@ -33,7 +33,7 @@ export class Lvl6 extends LvlPrototype
         this.makePlayer(this.player)
 
         this.physics.add.collider(this.player, this.platforms);
-        this.cursors = this.input.keyboard.createCursorKeys()
+        this.cursors = this.input.keyboard!.createCursorKeys()
 
         this.kid  = this.physics.add.sprite(this.makeScale(1450), GAME_HEIGHT - this.makeScale(460), 'kid').setScale(this.makeScale(1));
         this.makePlayer(this.kid);
@@ -44,7 +44,7 @@ export class Lvl6 extends LvlPrototype
                 usedSpark: this.playerUsedSpark,
                 rest: this.playerMadeRest
             });
-        }, null, this);
+        }, undefined, this);
     }
 
     update() {

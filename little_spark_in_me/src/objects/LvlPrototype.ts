@@ -78,7 +78,7 @@ export class LvlPrototype extends Scene
 
         black.depth = 100;
 
-        this.input.keyboard.on('keydown-SPACE', () => {
+        this.input.keyboard!.on('keydown-SPACE', () => {
             this.useTheSpark(black, time, canUseSpark)
         })
 
