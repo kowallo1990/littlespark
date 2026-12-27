@@ -1,6 +1,5 @@
 import { LvlConfig } from '../../objects/LvlConfig';
 
-// Only the ground, the player and the kid
 export const lvl19: LvlConfig = {
     sparkTime: state => state.rest ? 700 : 1200,
      enemies: [
@@ -23,6 +22,7 @@ export const lvl19: LvlConfig = {
             startY: 60,
             endY: 300,
             speed: 280,
+            delay: 0.1,
         },
         {
             type: 'enemy_ground_vertical',
@@ -30,20 +30,22 @@ export const lvl19: LvlConfig = {
             startY: 60,
             endY: 300,
             speed: 280,
+            delay: 0.2,
         },
         {
             type: 'enemy_ground_vertical',
             x: 1200,
             startY: 60,
             endY: 300,
-            speed: 280,
+            speed: 420,
+            delay: 0.1,
         },
         {
             type: 'enemy_ground_vertical',
             x: 1400,
             startY: 60,
             endY: 300,
-            speed: 280,
+            speed: 120,
         },
     ],
 };
