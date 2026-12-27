@@ -4,8 +4,9 @@ import { Physics, Scene } from 'phaser';
 export type EnemyConfig =
     // Walks left and right, call createEnemyBoundaries to set where it turns back
     | { type: 'enemy_ground_horizontal', x: number, y: number, scale?: number, speed?: number }
-    // Moves between startY and endY (sprite centre), by default from the ground to the top of the screen
-    | { type: 'enemy_ground_vertical', x: number, startY?: number, endY?: number, scale?: number, speed?: number }
+    // Moves between startY and endY (sprite centre), by default from the ground to the top of the screen.
+    // delay: seconds it waits at startY before the first move
+    | { type: 'enemy_ground_vertical', x: number, startY?: number, endY?: number, scale?: number, speed?: number, delay?: number }
     // Flies along an ellipse with its centre in x, y. axisX and axisY are its full width and height in px
     | { type: 'enemy_flying', x: number, y: number, axisX?: number, axisY?: number, scale?: number, lapTime?: number };
 
@@ -46,7 +47,7 @@ export class Enemy extends Physics.Arcade.Sprite
                 this.startHorizontal(config.y, config.speed);
                 break;
             case 'enemy_ground_vertical':
-                this.startVertical(config.startY, config.endY, config.speed);
+                this.startVertical(config.startY, config.endY, config.speed, config.delay);
                 break;
             case 'enemy_flying':
                 this.startFlying(config.x, config.y, config.axisX, config.axisY, config.lapTime);
@@ -105,9 +106,12 @@ export class Enemy extends Physics.Arcade.Sprite
         this.walk('left');
     }
 
-    private startVertical(startY: number = this.groundY(), endY: number = this.displayHeight / 2, speed: number = DEFAULT_SPEED) {
+    private startVertical(startY: number = this.groundY(), endY: number = this.displayHeight / 2, speed: number = DEFAULT_SPEED, delay: number = 0) {
         const top = Math.min(startY, endY);
         const bottom = Math.max(startY, endY);
+
+        const firstDirection = endY < startY ? 'up' : 'down';
+        let waitTime = delay * 1000; // ms
 
         const go = (direction: 'up' | 'down') => {
             this.setVelocityY(direction === 'up' ? -speed : speed);
@@ -115,9 +119,16 @@ export class Enemy extends Physics.Arcade.Sprite
         };
 
         this.setY(startY);
-        go(endY < startY ? 'up' : 'down');
+        if (waitTime > 0) this.play(this.animationKey(firstDirection === 'up' ? 'left' : 'right'));
+        else go(firstDirection);
 
-        this.move = () => {
+        this.move = (delta: number) => {
+            if (waitTime > 0) {
+                waitTime -= delta;
+                if (waitTime <= 0) go(firstDirection);
+                return
+            }
+
             const velocityY = this.body!.velocity.y;
 
             if (velocityY < 0 && this.y <= top) go('down')
