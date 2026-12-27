@@ -1,12 +1,19 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
 import { Scene } from 'phaser';
 
+const LINE_COLOR = 0xff0000;
+const LINE_THICKNESS = 10;
+const LINE_CORNER_GAP = 100; // distance between the line ends and the screen corners
+const LINE_IDLE_ALPHA = 0.3;
+const MIN_MOVEMENT = 0.1; // px per physics step, ignores collision rounding
+
 export class LvlPrototype extends Scene
 {
         playerCanMove: boolean;
         playerUsedSpark: boolean;
         playerMadeRest: boolean;
         playerWasOnWeak: boolean
+        trackedPlayer: any;
 
         constructor (key: string, playerMove: boolean)
     {
@@ -73,6 +80,45 @@ export class LvlPrototype extends Scene
         this.input.keyboard.on('keydown-SPACE', () => {
             this.useTheSpark(black, time, canUseSpark)
         })
+
+        this.createMovementLines()
+    }
+
+    // Lines at the screen edges, opaque only while the player really changes position in their direction
+    createMovementLines() {
+        const horizontal = GAME_WIDTH - 2 * LINE_CORNER_GAP;
+        const vertical = GAME_HEIGHT - 2 * LINE_CORNER_GAP;
+        const offset = LINE_THICKNESS / 2;
+
+        const makeLine = (x: number, y: number, width: number, height: number) =>
+            this.add.rectangle(x, y, width, height, LINE_COLOR)
+                .setAlpha(LINE_IDLE_ALPHA)
+                .setScrollFactor(0)
+                .setDepth(101); // above the darkness
+
+        const left = makeLine(offset, GAME_HEIGHT/2, LINE_THICKNESS, vertical);
+        const right = makeLine(GAME_WIDTH - offset, GAME_HEIGHT/2, LINE_THICKNESS, vertical);
+        const up = makeLine(GAME_WIDTH/2, offset, horizontal, LINE_THICKNESS);
+        const down = makeLine(GAME_WIDTH/2, GAME_HEIGHT - offset, horizontal, LINE_THICKNESS);
+
+        this.trackedPlayer = null; // set by createMovement
+        let last: { x: number, y: number } | null = null;
+
+        // WORLD_STEP fires after collisions are resolved, so pushing against a wall gives no movement.
+        // The listener is removed together with the physics world when the scene shuts down.
+        this.physics.world.on(Phaser.Physics.Arcade.Events.WORLD_STEP, () => {
+            if (!this.trackedPlayer?.body) return
+
+            const { x, y } = this.trackedPlayer.body.position;
+            const dx = last ? x - last.x : 0;
+            const dy = last ? y - last.y : 0;
+            last = { x, y };
+
+            left.setAlpha(dx < -MIN_MOVEMENT ? 1 : LINE_IDLE_ALPHA);
+            right.setAlpha(dx > MIN_MOVEMENT ? 1 : LINE_IDLE_ALPHA);
+            up.setAlpha(dy < -MIN_MOVEMENT ? 1 : LINE_IDLE_ALPHA);
+            down.setAlpha(dy > MIN_MOVEMENT ? 1 : LINE_IDLE_ALPHA);
+        });
     }
 
     makePlayer(player: any) {
@@ -81,6 +127,8 @@ export class LvlPrototype extends Scene
     }
     
     createMovement(player: any, cursors: any) {
+        this.trackedPlayer = player;
+
         if(player && cursors) {
             if (cursors.left.isDown 
                 && this.playerCanMove
