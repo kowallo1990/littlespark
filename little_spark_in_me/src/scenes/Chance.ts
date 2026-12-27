@@ -78,7 +78,7 @@ export class Chance extends Scene
 
             this.continue.once('pointerdown', () => {
 
-                this.scene.start('lvl20', {
+                this.scene.start('lvl50', {
                     usedSpark: this.playerUsedSpark,
                     rest: this.playerMadeRest,
                     wasOnWeak: this.playerWasOnWeak

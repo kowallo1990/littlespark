@@ -34,6 +34,36 @@ import { Lvl17 } from './scenes/lvls/Lvl17';
 import { Lvl18 } from './scenes/lvls/Lvl18';
 import { Lvl19 } from './scenes/lvls/Lvl19';
 import { Lvl20 } from './scenes/lvls/Lvl20';
+import { Lvl21 } from './scenes/lvls/Lvl21';
+import { Lvl22 } from './scenes/lvls/Lvl22';
+import { Lvl23 } from './scenes/lvls/Lvl23';
+import { Lvl24 } from './scenes/lvls/Lvl24';
+import { Lvl25 } from './scenes/lvls/Lvl25';
+import { Lvl26 } from './scenes/lvls/Lvl26';
+import { Lvl27 } from './scenes/lvls/Lvl27';
+import { Lvl28 } from './scenes/lvls/Lvl28';
+import { Lvl29 } from './scenes/lvls/Lvl29';
+import { Lvl30 } from './scenes/lvls/Lvl30';
+import { Lvl31 } from './scenes/lvls/Lvl31';
+import { Lvl32 } from './scenes/lvls/Lvl32';
+import { Lvl33 } from './scenes/lvls/Lvl33';
+import { Lvl34 } from './scenes/lvls/Lvl34';
+import { Lvl35 } from './scenes/lvls/Lvl35';
+import { Lvl36 } from './scenes/lvls/Lvl36';
+import { Lvl37 } from './scenes/lvls/Lvl37';
+import { Lvl38 } from './scenes/lvls/Lvl38';
+import { Lvl39 } from './scenes/lvls/Lvl39';
+import { Lvl40 } from './scenes/lvls/Lvl40';
+import { Lvl41 } from './scenes/lvls/Lvl41';
+import { Lvl42 } from './scenes/lvls/Lvl42';
+import { Lvl43 } from './scenes/lvls/Lvl43';
+import { Lvl44 } from './scenes/lvls/Lvl44';
+import { Lvl45 } from './scenes/lvls/Lvl45';
+import { Lvl46 } from './scenes/lvls/Lvl46';
+import { Lvl47 } from './scenes/lvls/Lvl47';
+import { Lvl48 } from './scenes/lvls/Lvl48';
+import { Lvl49 } from './scenes/lvls/Lvl49';
+import { Lvl50 } from './scenes/lvls/Lvl50';
 
 import { Game, Types } from "phaser";
 
@@ -86,6 +116,36 @@ const config: Types.Core.GameConfig = {
         Lvl18,
         Lvl19,
         Lvl20,
+        Lvl21,
+        Lvl22,
+        Lvl23,
+        Lvl24,
+        Lvl25,
+        Lvl26,
+        Lvl27,
+        Lvl28,
+        Lvl29,
+        Lvl30,
+        Lvl31,
+        Lvl32,
+        Lvl33,
+        Lvl34,
+        Lvl35,
+        Lvl36,
+        Lvl37,
+        Lvl38,
+        Lvl39,
+        Lvl40,
+        Lvl41,
+        Lvl42,
+        Lvl43,
+        Lvl44,
+        Lvl45,
+        Lvl46,
+        Lvl47,
+        Lvl48,
+        Lvl49,
+        Lvl50,
     ]
 };
 
