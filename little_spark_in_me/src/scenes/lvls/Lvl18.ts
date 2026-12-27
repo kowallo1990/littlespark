@@ -18,6 +18,7 @@ export const lvl18: LvlConfig = {
             x: 1100,
             startY: 60,
             endY: 300,
+            speed: 280,
         },
     ],
 };
