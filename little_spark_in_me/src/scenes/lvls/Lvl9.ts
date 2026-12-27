@@ -1,77 +1,23 @@
-import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
-import { LvlPrototype } from '../../objects/LvlPrototype'
+import { LvlConfig } from '../../objects/LvlConfig';
 
-export class Lvl9 extends LvlPrototype
-{
-    text: any; 
-    playerCanMove: boolean = true;
-    platforms: any;
-    player: any;
-    kid: any;
-    cursors: any;
-    enemy: any;
-
-    constructor ()
-    {
-        super('lvl9', true);
-    }
-
-    create ()
-    {
-        this.text = this.add.text(this.makeScale(100), this.makeScale(100), 'Level 9', { fontSize: '32px', color: '#fff' });
-        this.text.depth = 101
-        
-        this.constructTheSceene()
-
-        this.platforms = this.physics.add.staticGroup()
-        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(450), GAME_HEIGHT - this.makeScale(120), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(650), GAME_HEIGHT - this.makeScale(220), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(850), GAME_HEIGHT - this.makeScale(320), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(1250), GAME_HEIGHT - this.makeScale(420), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(1000), GAME_HEIGHT - this.makeScale(530), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(850), GAME_HEIGHT - this.makeScale(600), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(this.makeScale(600), GAME_HEIGHT - this.makeScale(700), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-
-        this.player = this.physics.add.sprite(this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
-        this.makePlayer(this.player)
-
-        this.physics.add.collider(this.player, this.platforms);
-        this.cursors = this.input.keyboard!.createCursorKeys()
-
-        this.kid  = this.physics.add.sprite(this.makeScale(600), this.makeScale(220), 'kid').setScale(this.makeScale(1));
-        this.makePlayer(this.kid);
-        this.physics.add.collider(this.kid, this.platforms);
-
-        this.physics.add.overlap(this.player, this.kid, () => {
-            this.scene.start('lvl10', {
-                usedSpark: this.playerUsedSpark,
-                rest: this.playerMadeRest
-            });
-        }, undefined, this);
-
-        //enemy
-        this.enemy = this.createEnemy({
+export const lvl9: LvlConfig = {
+    kid: { x: 600, y: 860 },
+    platforms: [
+        { type: 'ground_short', x: 450, y: 120 },
+        { type: 'ground_short', x: 650, y: 220 },
+        { type: 'ground_short', x: 850, y: 320 },
+        { type: 'ground_short', x: 1250, y: 420 },
+        { type: 'ground_short', x: 1000, y: 530 },
+        { type: 'ground_short', x: 850, y: 600 },
+        { type: 'ground_short', x: 600, y: 700 },
+    ],
+    enemies: [
+        {
             type: 'enemy_ground_horizontal',
-            x: this.makeScale(850),
-            y: GAME_HEIGHT - this.makeScale(650),
-            scale: this.makeScale(0.7)
-        }, this.platforms)
-
-        this.physics.add.overlap(this.enemy, this.player, () => {
-            this.scene.start('HurtEnemy', { 
-                lvl: 'lvl9',
-                usedSpark: this.playerUsedSpark,
-                rest: this.playerMadeRest
-            });
-        }, undefined, this);
-
-
-
-        this.enemy.createEnemyBoundaries(this.makeScale(700), GAME_HEIGHT-this.makeScale(650), this.makeScale(1000), GAME_HEIGHT-this.makeScale(650))
-    }
-
-    update() {
-        this.createMovement(this.player, this.cursors)
-    }
-}
+            x: 850,
+            y: 650,
+            scale: 0.7,
+            boundaries: { left: 700, right: 1000, y: 650 },
+        },
+    ],
+};

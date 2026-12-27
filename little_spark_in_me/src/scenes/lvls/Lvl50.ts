@@ -1,82 +1,21 @@
-import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
-import { LvlPrototype } from '../../objects/LvlPrototype'
+import { LvlConfig } from '../../objects/LvlConfig';
 
-export class Lvl50 extends LvlPrototype
-{
-    text: any; 
-    playerCanMove: boolean = true;
-    platforms: any;
-    player: any;
-    kid: any;
-    cursors: any;
-    spikes: any;
-
-    constructor ()
-    {
-        super('lvl50', true);
-    }
-
-    create ()
-    {
-        this.text = this.add.text(this.makeScale(100), this.makeScale(100), 'Level 50', { fontSize: '32px', color: '#fff' });
-        this.text.depth = 101
-        
-        this.constructTheSceene(500, false)
-
-        this.platforms = this.physics.add.staticGroup()
-        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(400), GAME_HEIGHT-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(400), GAME_HEIGHT-this.makeScale(310), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(400), GAME_HEIGHT-this.makeScale(510), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(300), GAME_HEIGHT-this.makeScale(510), 'ground_short').setScale(this.makeScale(1)).refreshBody();
-
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(520), GAME_HEIGHT - this.makeScale(90), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(570), GAME_HEIGHT - this.makeScale(190), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(520), GAME_HEIGHT - this.makeScale(290), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(570), GAME_HEIGHT - this.makeScale(390), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(520), GAME_HEIGHT - this.makeScale(490), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-
-
-        this.player = this.physics.add.sprite(this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
-        this.makePlayer(this.player)
-
-        this.physics.add.collider(this.player, this.platforms);
-        this.cursors = this.input.keyboard!.createCursorKeys()
-
-        this.kid  = this.physics.add.sprite(GAME_WIDTH - this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
-        this.makePlayer(this.kid);
-        this.physics.add.collider(this.kid, this.platforms);
-
-        this.physics.add.overlap(this.player, this.kid, () => {
-            this.scene.start('BestEnding', {
-                usedSpark: this.playerUsedSpark,
-                rest: this.playerMadeRest,
-                wasOnWeak: this.playerWasOnWeak
-            });
-        }, undefined, this);
-
-        //spikes
-
-        this.spikes = this.physics.add.group({
-            key: 'spikes',
-            repeat: 6,
-            setXY: { x: GAME_WIDTH/2 + this.makeScale(100), y:  GAME_HEIGHT - this.makeScale(50), stepX: 100 }
-        });
-
-        this.spikes.create(GAME_WIDTH, GAME_HEIGHT - this.makeScale(50), 'spikes').setScale(this.makeScale(1)).refreshBody();
-
-
-        this.physics.add.overlap(this.player, this.spikes, () => {
-            this.scene.start('Hurt', { 
-                lvl: 'lvl50',
-                usedSpark: this.playerUsedSpark,
-                rest: this.playerMadeRest,
-                wasOnWeak: this.playerWasOnWeak
-                });
-        }, undefined, this);
-    }
-
-    update() {
-        this.createMovement(this.player, this.cursors)
-    }
-}
+export const lvl50: LvlConfig = {
+    sparkTime: 500,
+    canUseSpark: false,
+    kid: { texture: 'player' },
+    platforms: [
+        { type: 'obstacle_high', x: 560, y: 110, repeat: 2, stepY: 200 },
+        { type: 'ground_short', x: 660, y: 510 },
+        { type: 'obsticle', x: 440, y: 90 },
+        { type: 'obsticle', x: 390, y: 190 },
+        { type: 'obsticle', x: 440, y: 290 },
+        { type: 'obsticle', x: 390, y: 390 },
+        { type: 'obsticle', x: 440, y: 490 },
+    ],
+    spikes: [
+        { x: 1060, y: 50, repeat: 6, stepX: 100 },
+        { x: 1920, y: 50 },
+    ],
+    next: 'BestEnding',
+};

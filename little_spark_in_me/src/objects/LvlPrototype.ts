@@ -1,6 +1,7 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
-import { Enemy, EnemyConfig } from './Enemy';
-import { Scene } from 'phaser';
+import { Enemy } from './Enemy';
+import { LvlConfig, LvlEnemyConfig, LvlState, PlatformConfig, Position, Row } from './LvlConfig';
+import { Physics, Scene, Types } from 'phaser';
 
 const LINE_COLOR = 0xff0000;
 const LINE_THICKNESS = 10;
@@ -8,29 +9,108 @@ const LINE_CORNER_GAP = 100; // distance between the line ends and the screen co
 const LINE_IDLE_ALPHA = 0.3;
 const MIN_MOVEMENT = 0.1; // px per physics step, ignores collision rounding
 
+const DEFAULT_SPARK_TIME = 2000; // ms
+const DEFAULT_PLAYER = { x: 100, y: 100 };
+const DEFAULT_KID = { x: GAME_WIDTH - 100, y: 100, texture: 'kid' };
+
+// Heights in LvlConfig are counted from the bottom of the screen, Phaser counts from the top
+const fromBottom = (y: number) => GAME_HEIGHT - y;
+
 export class LvlPrototype extends Scene
 {
-        playerCanMove: boolean;
-        playerUsedSpark: boolean;
-        playerMadeRest: boolean;
-        playerWasOnWeak: boolean
-        trackedPlayer: any;
+    playerCanMove: boolean = true;
+    playerUsedSpark: boolean;
+    playerMadeRest: boolean;
+    playerWasOnWeak: boolean;
+    platforms: Physics.Arcade.StaticGroup;
+    player: Physics.Arcade.Sprite;
+    kid: Physics.Arcade.Sprite;
+    cursors: Types.Input.Keyboard.CursorKeys;
 
-        constructor (key: string, playerMove: boolean)
+    constructor (private lvlNumber: number, private config: LvlConfig)
     {
-        super(key);
-        this.playerCanMove= playerMove;
+        super(`lvl${lvlNumber}`);
     }
 
-    init (data: any)
+    init (data: Partial<LvlState>)
     {
-        this.playerUsedSpark = data.usedSpark ? data.usedSpark :  false;
-        this.playerMadeRest = data.rest ? data.rest : false;
-        this.playerWasOnWeak = data.wasOnWeak ? data.wasOnWeak : false
+        this.playerUsedSpark = data.usedSpark ?? false;
+        this.playerMadeRest = data.rest ?? false;
+        this.playerWasOnWeak = data.wasOnWeak ?? false;
     }
 
     create ()
     {
+        const { platforms = [], spikes = [], enemies = [], sparkTime = DEFAULT_SPARK_TIME, canUseSpark } = this.config;
+        const kid = { ...DEFAULT_KID, ...this.config.kid };
+
+        this.add.text(100, 100, `Level ${this.lvlNumber}`, { fontSize: '32px', color: '#fff' }).setDepth(101);
+
+        this.constructTheSceene(typeof sparkTime === 'function' ? sparkTime(this.state) : sparkTime, canUseSpark);
+
+        this.cursors = this.input.keyboard!.createCursorKeys();
+        this.createPlatforms(platforms);
+        this.player = this.createCharacter('player', this.config.player ?? DEFAULT_PLAYER);
+        this.kid = this.createCharacter(kid.texture, kid);
+        this.physics.add.overlap(this.player, this.kid, () => this.goToNext());
+
+        if (spikes.length) this.createSpikes(spikes);
+        enemies.forEach(enemy => this.createEnemy(enemy));
+    }
+
+    update ()
+    {
+        this.createMovement(this.player, this.cursors);
+    }
+
+    private get state(): LvlState {
+        return {
+            usedSpark: this.playerUsedSpark,
+            rest: this.playerMadeRest,
+            wasOnWeak: this.playerWasOnWeak
+        }
+    }
+
+    private goToNext() {
+        const { next = `lvl${this.lvlNumber + 1}` } = this.config;
+
+        this.scene.start(typeof next === 'function' ? next(this.state) : next, this.state);
+    }
+
+    // The hurt scene sends the player back to this level
+    private hurtPlayer(hurtScene: 'Hurt' | 'HurtEnemy') {
+        this.scene.start(hurtScene, { lvl: `lvl${this.lvlNumber}`, ...this.state });
+    }
+
+    private createPlatforms(platforms: PlatformConfig[]) {
+        this.platforms = this.physics.add.staticGroup();
+        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long');
+        platforms.forEach(platform => this.addRow(this.platforms, platform.type, platform));
+    }
+
+    private createSpikes(spikes: (Position & Row)[]) {
+        // Not a static group: static spikes share the collision tree with platforms,
+        // which changes how the player collides where platforms overlap (e.g. lvl50)
+        const group = this.physics.add.group();
+        spikes.forEach(spike => this.addRow(group, 'spikes', spike));
+
+        this.physics.add.overlap(this.player, group, () => this.hurtPlayer('Hurt'));
+    }
+
+    private addRow(group: Physics.Arcade.StaticGroup | Physics.Arcade.Group, texture: string, { x, y, repeat = 0, stepX = 0, stepY = 0 }: Position & Row) {
+        for (let i = 0; i <= repeat; i++) {
+            group.create(x + i * stepX, fromBottom(y + i * stepY), texture);
+        }
+    }
+
+    // platforms have to be created first
+    private createCharacter(texture: string, { x, y }: Position) {
+        const character = this.physics.add.sprite(x, fromBottom(y), texture);
+
+        this.makePlayer(character);
+        this.physics.add.collider(character, this.platforms);
+
+        return character
     }
 
     useTheSpark(black: any, time: number, canUseSpark: boolean) {
@@ -62,7 +142,7 @@ export class LvlPrototype extends Scene
         }, time)
     }
 
-    constructTheSceene(time:number = 2000, canUseSpark:boolean = true) {
+    constructTheSceene(time: number, canUseSpark:boolean = true) {
         let camera = this.cameras.main;
         camera.setBackgroundColor('#fff')
 
@@ -102,15 +182,14 @@ export class LvlPrototype extends Scene
         const up = makeLine(GAME_WIDTH/2, offset, horizontal, LINE_THICKNESS);
         const down = makeLine(GAME_WIDTH/2, GAME_HEIGHT - offset, horizontal, LINE_THICKNESS);
 
-        this.trackedPlayer = null; // set by createMovement
         let last: { x: number, y: number } | null = null;
 
         // WORLD_STEP fires after collisions are resolved, so pushing against a wall gives no movement.
         // The listener is removed together with the physics world when the scene shuts down.
         this.physics.world.on(Phaser.Physics.Arcade.Events.WORLD_STEP, () => {
-            if (!this.trackedPlayer?.body) return
+            if (!this.player?.body) return
 
-            const { x, y } = this.trackedPlayer.body.position;
+            const { x, y } = this.player.body.position;
             const dx = last ? x - last.x : 0;
             const dy = last ? y - last.y : 0;
             last = { x, y };
@@ -128,8 +207,6 @@ export class LvlPrototype extends Scene
     }
     
     createMovement(player: any, cursors: any) {
-        this.trackedPlayer = player;
-
         if(player && cursors) {
             if (cursors.left.isDown 
                 && this.playerCanMove
@@ -157,18 +234,26 @@ export class LvlPrototype extends Scene
         }
     }
 
-    // platforms are needed only by enemies that walk on them
-    createEnemy(config: EnemyConfig, platforms?: any) {
-        const enemy = new Enemy(this, config);
-
-        if (platforms && config.type === 'enemy_ground_horizontal') {
-            this.physics.add.collider(enemy, platforms);
+    private createEnemy({ boundaries, ...config }: LvlEnemyConfig) {
+        if (config.type === 'enemy_ground_vertical') {
+            if (config.startY !== undefined) config.startY = fromBottom(config.startY);
+            if (config.endY !== undefined) config.endY = fromBottom(config.endY);
+        } else {
+            config.y = fromBottom(config.y);
         }
 
-        return enemy
-    }
+        const enemy = new Enemy(this, config);
 
-    makeScale(size: number) {
-        return size
+        // Other enemies don't walk on platforms
+        if (config.type === 'enemy_ground_horizontal') {
+            this.physics.add.collider(enemy, this.platforms);
+        }
+
+        this.physics.add.overlap(this.player, enemy, () => this.hurtPlayer('HurtEnemy'));
+
+        if (boundaries) {
+            const y = fromBottom(boundaries.y);
+            enemy.createEnemyBoundaries(boundaries.left, y, boundaries.right, y);
+        }
     }
 }

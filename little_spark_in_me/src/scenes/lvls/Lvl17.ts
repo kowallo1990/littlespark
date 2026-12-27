@@ -1,79 +1,22 @@
-import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
-import { LvlPrototype } from '../../objects/LvlPrototype'
+import { LvlConfig } from '../../objects/LvlConfig';
 
-export class Lvl17 extends LvlPrototype
-{
-    text: any; 
-    playerCanMove: boolean = true;
-    platforms: any;
-    player: any;
-    kid: any;
-    cursors: any;
-    enemy: any;
-
-    constructor ()
-    {
-        super('lvl17', true);
-    }
-
-    create ()
-    {
-        this.text = this.add.text(this.makeScale(100), this.makeScale(100), 'Level 17', { fontSize: '32px', color: '#fff' });
-        this.text.depth = 101
-        
-        this.constructTheSceene(this.playerMadeRest ? 700 : 1200)
-
-        this.platforms = this.physics.add.staticGroup()
-        this.platforms.create(GAME_WIDTH/2, GAME_HEIGHT, 'ground_long').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(310), GAME_HEIGHT-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 + this.makeScale(310), GAME_HEIGHT-this.makeScale(110), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 + this.makeScale(310), GAME_HEIGHT-this.makeScale(310), 'obstacle_high').setScale(this.makeScale(1)).refreshBody();
-
-        this.platforms.create(GAME_WIDTH/2 - this.makeScale(350), GAME_HEIGHT - this.makeScale(90), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 + this.makeScale(220), GAME_HEIGHT - this.makeScale(90), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 + this.makeScale(270), GAME_HEIGHT - this.makeScale(190), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-        this.platforms.create(GAME_WIDTH/2 + this.makeScale(220), GAME_HEIGHT - this.makeScale(290), 'obsticle').setScale(this.makeScale(1)).refreshBody();
-
-        this.player = this.physics.add.sprite(this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'player').setScale(this.makeScale(1));
-        this.makePlayer(this.player)
-
-        this.physics.add.collider(this.player, this.platforms);
-        this.cursors = this.input.keyboard!.createCursorKeys()
-
-        this.kid  = this.physics.add.sprite(GAME_WIDTH - this.makeScale(100), GAME_HEIGHT - this.makeScale(100), 'kid').setScale(this.makeScale(1));
-        this.makePlayer(this.kid);
-        this.physics.add.collider(this.kid, this.platforms);
-
-        this.physics.add.overlap(this.player, this.kid, () => {
-            this.scene.start(this.playerMadeRest ? 'BadEnding' : 'lvl18', {
-                usedSpark: this.playerUsedSpark,
-                rest: this.playerMadeRest,
-                wasOnWeak: this.playerWasOnWeak
-            });
-        }, undefined, this);
-
-        //enemy
-        this.enemy = this.createEnemy({
+export const lvl17: LvlConfig = {
+    sparkTime: state => state.rest ? 700 : 1200,
+    platforms: [
+        { type: 'obstacle_high', x: 650, y: 110 },
+        { type: 'obstacle_high', x: 1270, y: 110, repeat: 1, stepY: 200 },
+        { type: 'obsticle', x: 610, y: 90 },
+        { type: 'obsticle', x: 1180, y: 90 },
+        { type: 'obsticle', x: 1230, y: 190 },
+        { type: 'obsticle', x: 1180, y: 290 },
+    ],
+    enemies: [
+        {
             type: 'enemy_ground_horizontal',
-            x: this.makeScale(900),
-            y: GAME_HEIGHT - this.makeScale(100),
-            scale: this.makeScale(1)
-        }, this.platforms)
-
-        this.physics.add.overlap(this.enemy, this.player, () => {
-            this.scene.start('HurtEnemy', { 
-                lvl: 'lvl17',
-                usedSpark: this.playerUsedSpark,
-                rest: this.playerMadeRest,
-            });
-        }, undefined, this);
-
-
-
-        this.enemy.createEnemyBoundaries(GAME_WIDTH/2-this.makeScale(300), GAME_HEIGHT-this.makeScale(50), GAME_WIDTH/2+this.makeScale(200), GAME_HEIGHT-this.makeScale(50))
-    }
-
-    update() {
-        this.createMovement(this.player, this.cursors)
-    }
-}
+            x: 900,
+            y: 100,
+            boundaries: { left: 660, right: 1160, y: 50 },
+        },
+    ],
+    next: state => state.rest ? 'BadEnding' : 'lvl18',
+};
