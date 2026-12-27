@@ -10,8 +10,6 @@ export class Lvl10 extends LvlPrototype
     kid: any;
     cursors: any;
     enemy: any;
-    enemyBlocksLeft: any;
-    enemyBlocksRight: any;
 
     constructor ()
     {
@@ -49,13 +47,12 @@ export class Lvl10 extends LvlPrototype
         }, null, this);
 
         //enemy
-        this.createEnemyAnimation()
-
-        this.enemy = this.physics.add.sprite(this.makeScale(900), GAME_HEIGHT - this.makeScale(100), 'enemy').setScale(this.makeScale(1)).refreshBody();
-        this.makePlayer(this.enemy)
-
-        this.physics.add.collider(this.enemy, this.platforms);
-        this.enemy.setVelocityX(-160)
+        this.enemy = this.createEnemy({
+            type: 'enemy_ground_horizontal',
+            x: this.makeScale(900),
+            y: GAME_HEIGHT - this.makeScale(100),
+            scale: this.makeScale(1)
+        }, this.platforms)
 
         this.physics.add.overlap(this.enemy, this.player, () => {
             this.scene.start('HurtEnemy', { 
@@ -67,7 +64,7 @@ export class Lvl10 extends LvlPrototype
 
 
 
-        this.createEnemyBoundaries(this.enemy, this.enemyBlocksLeft, this.enemyBlocksRight, GAME_WIDTH/2-this.makeScale(390), GAME_HEIGHT-this.makeScale(50), GAME_WIDTH/2+this.makeScale(390), GAME_HEIGHT-this.makeScale(50))
+        this.enemy.createEnemyBoundaries(GAME_WIDTH/2-this.makeScale(390), GAME_HEIGHT-this.makeScale(50), GAME_WIDTH/2+this.makeScale(390), GAME_HEIGHT-this.makeScale(50))
     }
 
     update() {

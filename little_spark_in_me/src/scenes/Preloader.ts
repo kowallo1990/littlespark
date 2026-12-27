@@ -44,6 +44,9 @@ export class Preloader extends Scene
         this.load.image('spikes', 'spikes.png');
         this.load.image('enemy', 'enemy.png');
         this.load.image('enemy_right', 'enemy_right.png');
+        this.load.image('enemy2', 'enemy2.png');
+        this.load.image('enemy2_right', 'enemy2_right.png');
+        this.load.image('enemy3', 'enemy3.png');
         this.load.image('enemy_boundary', 'enemy_boundary.png');
     }
 

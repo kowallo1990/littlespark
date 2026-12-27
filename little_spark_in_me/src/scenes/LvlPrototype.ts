@@ -1,4 +1,5 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
+import { Enemy, EnemyConfig } from '../objects/Enemy';
 import { Scene } from 'phaser';
 
 const LINE_COLOR = 0xff0000;
@@ -156,36 +157,16 @@ export class LvlPrototype extends Scene
         }
     }
 
-    createEnemyAnimation() {
-        this.anims.create({
-            key: 'left',
-            frames: this.anims.generateFrameNumbers('enemy', { start: 0, end: 1 }),
-            frameRate: 1,
-            repeat: -1
-        });
-        
-        this.anims.create({
-            key: 'right',
-            frames: this.anims.generateFrameNumbers('enemy_right', { start: 1, end: 1 }),
-            frameRate: 1,
-            repeat: -1
-        });
+    // platforms are needed only by enemies that walk on them
+    createEnemy(config: EnemyConfig, platforms?: any) {
+        const enemy = new Enemy(this, config);
+
+        if (platforms && config.type === 'enemy_ground_horizontal') {
+            this.physics.add.collider(enemy, platforms);
+        }
+
+        return enemy
     }
-
-    createEnemyBoundaries(enemy: any, enemyBlocksLeft: any, enemyBlocksRight: any, leftX: number, leftY: number, rightX: number, rightY: number) {
-        enemyBlocksLeft = this.physics.add.staticGroup()
-        enemyBlocksLeft.create(leftX,leftY, 'enemy_boundary').setScale(this.makeScale(1)).refreshBody();
-        this.physics.add.collider(enemy, enemyBlocksLeft, () => {
-            enemy.setVelocityX(160)
-        });
-
-        enemyBlocksRight = this.physics.add.staticGroup()
-        enemyBlocksRight.create(rightX, rightY, 'enemy_boundary').setScale(this.makeScale(1)).refreshBody();
-        this.physics.add.collider(enemy, enemyBlocksRight, () => {
-            enemy.setVelocityX(-160)
-        });        
-    }
-
 
     makeScale(size: number) {
         return size
