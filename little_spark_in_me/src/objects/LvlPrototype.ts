@@ -1,5 +1,5 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
-import { Enemy, EnemyConfig } from '../objects/Enemy';
+import { Enemy, EnemyConfig } from './Enemy';
 import { Scene } from 'phaser';
 
 const LINE_COLOR = 0xff0000;

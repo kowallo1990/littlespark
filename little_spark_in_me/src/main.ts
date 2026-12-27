@@ -7,7 +7,7 @@ import { Controls } from './scenes/Controls';
 import { Preloader } from './scenes/Preloader';
 import { Hurt } from './scenes/Hurt';
 import { HurtEnemy } from './scenes/HurtEnemy';
-import { LvlPrototype } from './scenes/LvlPrototype'
+import { LvlPrototype } from './objects/LvlPrototype'
 import { Weaker } from './scenes/Weaker';
 import { Choice } from './scenes/Choice';
 import { BadEnding } from './scenes/BadEnding';

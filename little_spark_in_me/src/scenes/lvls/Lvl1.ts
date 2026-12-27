@@ -1,5 +1,5 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../../js/common';
-import { LvlPrototype } from '../LvlPrototype'
+import { LvlPrototype } from '../../objects/LvlPrototype'
 
 export class Lvl1 extends LvlPrototype
 {
