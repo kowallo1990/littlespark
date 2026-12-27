@@ -49,7 +49,7 @@ export class Lvl15 extends LvlPrototype
 
         this.spikes = this.physics.add.group({
             key: 'spikes',
-            repeat: 7,
+            repeat: 5,
             setXY: { x: this.makeScale(300), y:  GAME_HEIGHT - this.makeScale(50), stepX: 250 }
         });
 
