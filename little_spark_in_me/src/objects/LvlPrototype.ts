@@ -1,7 +1,7 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
 import { Enemy } from './Enemy';
 import { LvlConfig, LvlEnemyConfig, LvlState, PlatformConfig, Position, Row } from './LvlConfig';
-import { Physics, Scene, Types } from 'phaser';
+import { Input, Physics, Scene, Types } from 'phaser';
 
 const LINE_COLOR = 0xff0000;
 const LINE_THICKNESS = 10;
@@ -225,6 +225,9 @@ export class LvlPrototype extends Scene
     
     createMovement(player: any, cursors: any) {
         if(player && cursors) {
+            // Read every frame, so a press made in the air is dropped and holding the key doesn't repeat the jump
+            const jumpPressed = Input.Keyboard.JustDown(cursors.up);
+
             if (cursors.left.isDown 
                 && this.playerCanMove
             )
@@ -242,7 +245,7 @@ export class LvlPrototype extends Scene
                     player.setVelocityX(0);
                 }
             
-            if (cursors.up.isDown && player.body.touching.down 
+            if (jumpPressed && player.body.touching.down 
                 && this.playerCanMove
             )
                 {
