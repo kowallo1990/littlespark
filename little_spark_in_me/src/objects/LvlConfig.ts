@@ -25,7 +25,8 @@ export type Row = { repeat?: number, stepX?: number, stepY?: number };
 
 export type PlatformConfig = Position & Row & {
     // ground_short: 320x40, obsticle: 50x40, obstacle_high: 38x220
-    type: 'ground_short' | 'obsticle' | 'obstacle_high';
+    // ground_high_gravity: much stronger gravity for the player anywhere above it
+    type: 'ground_short' | 'ground_high_gravity' | 'obsticle' | 'obstacle_high';
 };
 
 export type LvlEnemyConfig = EnemyConfig & {

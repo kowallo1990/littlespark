@@ -36,6 +36,7 @@ export class Preloader extends Scene
         this.load.image('new', 'new.png');
         this.load.image('ground_long', 'ground_long.jpg');
         this.load.image('ground_short', 'ground_short.jpg');
+        this.load.image('ground_high_gravity', 'ground_yellow_short.jpg');
         this.load.image('player', 'player.jpg');
         this.load.image('kid', 'kid.jpg');
         this.load.image('obsticle', 'obsticle.jpg');

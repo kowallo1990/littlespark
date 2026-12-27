@@ -9,6 +9,10 @@ const LINE_CORNER_GAP = 100; // distance between the line ends and the screen co
 const LINE_IDLE_ALPHA = 0.3;
 const MIN_MOVEMENT = 0.1; // px per physics step, ignores collision rounding
 
+const PLAYER_GRAVITY = 300;
+const HEAVY_GRAVITY = 1200; // above HEAVY_PLATFORM, a jump is 4 times lower
+const HEAVY_PLATFORM: PlatformConfig['type'] = 'ground_high_gravity';
+
 const DEFAULT_SPARK_TIME = 2000; // ms
 const DEFAULT_PLAYER = { x: 100, y: 100 };
 const DEFAULT_KID = { x: GAME_WIDTH - 100, y: 100, texture: 'kid' };
@@ -61,6 +65,19 @@ export class LvlPrototype extends Scene
     update ()
     {
         this.createMovement(this.player, this.cursors);
+        this.player.setGravityY(this.isAboveHeavyPlatform() ? HEAVY_GRAVITY : PLAYER_GRAVITY);
+    }
+
+    // At any height, also when the player only partly hangs over the platform
+    private isAboveHeavyPlatform() {
+        const player = this.player.body!;
+
+        return (this.platforms.getChildren() as Physics.Arcade.Sprite[]).some(({ texture, body }) =>
+            texture.key === HEAVY_PLATFORM
+            && player.right > body!.left
+            && player.left < body!.right
+            && player.bottom <= body!.top + 1 // 1px for collision rounding
+        )
     }
 
     private get state(): LvlState {
@@ -203,7 +220,7 @@ export class LvlPrototype extends Scene
 
     makePlayer(player: any) {
         player.setCollideWorldBounds(true);
-        player.body.setGravityY(300)
+        player.body.setGravityY(PLAYER_GRAVITY)
     }
     
     createMovement(player: any, cursors: any) {
