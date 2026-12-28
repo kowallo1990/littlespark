@@ -10,7 +10,7 @@ const LINE_IDLE_ALPHA = 0.3;
 const MIN_MOVEMENT = 0.1; // px per physics step, ignores collision rounding
 
 const PLAYER_GRAVITY = 300;
-const HEAVY_GRAVITY = 1200; // above HEAVY_PLATFORM, a jump is 4 times lower
+const HEAVY_GRAVITY = 4000; // above HEAVY_PLATFORM, a jump is ~13 times lower
 const HEAVY_PLATFORM: PlatformConfig['type'] = 'ground_high_gravity';
 
 const DEFAULT_SPARK_TIME = 2000; // ms
