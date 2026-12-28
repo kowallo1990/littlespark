@@ -17,5 +17,40 @@ export const lvl50: LvlConfig = {
         { x: 1060, y: 50, repeat: 6, stepX: 100 },
         { x: 1920, y: 50 },
     ],
+    // The first one guards the climb, the others the jump over the spikes
+    enemies: [
+        {
+            type: 'enemy_flying',
+            x: 230,
+            y: 400,
+            axisX: 240,
+            axisY: 400,
+            lapTime: 4000,
+        },
+        {
+            type: 'enemy_flying',
+            x: 1080,
+            y: 640,
+            axisX: 300,
+            axisY: 240,
+            lapTime: 3000,
+        },
+        {
+            type: 'enemy_flying',
+            x: 1400,
+            y: 500,
+            axisX: 300,
+            axisY: 340,
+            lapTime: 3600,
+        },
+        {
+            type: 'enemy_flying',
+            x: 1640,
+            y: 300,
+            axisX: 240,
+            axisY: 240,
+            lapTime: 2600,
+        },
+    ],
     next: 'BestEnding',
 };

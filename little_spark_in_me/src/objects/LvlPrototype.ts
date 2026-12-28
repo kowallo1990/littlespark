@@ -163,21 +163,21 @@ export class LvlPrototype extends Scene
         let camera = this.cameras.main;
         camera.setBackgroundColor('#fff')
 
-        // let black = this.make.image({
-        //     x: GAME_WIDTH/2,
-        //     y: GAME_HEIGHT/2,
-        //     key: 'dark',
-        //     scale : {
-        //         x: 1,
-        //         y: 1
-        //     },
-        // });
+        let black = this.make.image({
+            x: GAME_WIDTH/2,
+            y: GAME_HEIGHT/2,
+            key: 'dark',
+            scale : {
+                x: 1,
+                y: 1
+            },
+        });
 
-        // black.depth = 100;
+        black.depth = 100;
 
-        // this.input.keyboard!.on('keydown-SPACE', () => {
-        //     this.useTheSpark(black, time, canUseSpark)
-        // })
+        this.input.keyboard!.on('keydown-SPACE', () => {
+            this.useTheSpark(black, time, canUseSpark)
+        })
 
         this.createMovementLines()
     }

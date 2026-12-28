@@ -1,6 +1,6 @@
 import { LvlConfig } from '../../objects/LvlConfig';
 
-// Two wheels of three enemies each, spikes in the middle of both
+// Two wheels of two enemies each, spikes in the middle of both
 export const lvl47: LvlConfig = {
     sparkTime: state => state.rest ? 700 : 1200,
     spikes: [
@@ -27,15 +27,6 @@ export const lvl47: LvlConfig = {
         },
         {
             type: 'enemy_flying',
-            x: 600,
-            y: 270,
-            axisX: 480,
-            axisY: 380,
-            lapTime: 4500,
-            delay: 3,
-        },
-        {
-            type: 'enemy_flying',
             x: 1320,
             y: 270,
             axisX: 480,
@@ -50,15 +41,6 @@ export const lvl47: LvlConfig = {
             axisY: 380,
             lapTime: 4500,
             delay: 1.5,
-        },
-        {
-            type: 'enemy_flying',
-            x: 1320,
-            y: 270,
-            axisX: 480,
-            axisY: 380,
-            lapTime: 4500,
-            delay: 3,
         },
     ],
 };
