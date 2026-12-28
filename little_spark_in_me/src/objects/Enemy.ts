@@ -7,8 +7,9 @@ export type EnemyConfig =
     // Moves between startY and endY (sprite centre), by default from the ground to the top of the screen.
     // delay: seconds it waits at startY before the first move
     | { type: 'enemy_ground_vertical', x: number, startY?: number, endY?: number, scale?: number, speed?: number, delay?: number }
-    // Flies along an ellipse with its centre in x, y. axisX and axisY are its full width and height in px
-    | { type: 'enemy_flying', x: number, y: number, axisX?: number, axisY?: number, scale?: number, lapTime?: number };
+    // Flies along an ellipse with its centre in x, y. axisX and axisY are its full width and height in px.
+    // delay: seconds it waits at the right end of the ellipse before the first move
+    | { type: 'enemy_flying', x: number, y: number, axisX?: number, axisY?: number, scale?: number, lapTime?: number, delay?: number };
 
 export type EnemyType = EnemyConfig['type'];
 
@@ -50,7 +51,7 @@ export class Enemy extends Physics.Arcade.Sprite
                 this.startVertical(config.startY, config.endY, config.speed, config.delay);
                 break;
             case 'enemy_flying':
-                this.startFlying(config.x, config.y, config.axisX, config.axisY, config.lapTime);
+                this.startFlying(config.x, config.y, config.axisX, config.axisY, config.lapTime, config.delay);
                 break;
         }
     }
@@ -136,14 +137,20 @@ export class Enemy extends Physics.Arcade.Sprite
         };
     }
 
-    private startFlying(x: number, y: number, axisX: number = DEFAULT_AXIS_X, axisY: number = DEFAULT_AXIS_Y, lapTime: number = DEFAULT_LAP_TIME) {
+    private startFlying(x: number, y: number, axisX: number = DEFAULT_AXIS_X, axisY: number = DEFAULT_AXIS_Y, lapTime: number = DEFAULT_LAP_TIME, delay: number = 0) {
         let angle = 0;
+        let waitTime = delay * 1000; // ms
 
         this.move = (delta: number) => {
+            if (waitTime > 0) {
+                waitTime -= delta;
+                return
+            }
+
             angle = (angle + delta / lapTime * Math.PI * 2) % (Math.PI * 2);
             this.setPosition(x + Math.cos(angle) * axisX / 2, y + Math.sin(angle) * axisY / 2);
         };
-        this.move(0);
+        this.setPosition(x + axisX / 2, y);
         this.play(this.animationKey('left'));
     }
 
