@@ -35,4 +35,5 @@ export type LvlEnemyConfig = EnemyConfig & {
 };
 
 // What the player did so far, passed between scenes
-export type LvlState = { usedSpark: boolean, rest: boolean, wasOnWeak: boolean };
+// sparkCount: uses of the spark in the whole game, also in failed attempts
+export type LvlState = { usedSpark: boolean, sparkCount: number, rest: boolean, wasOnWeak: boolean };

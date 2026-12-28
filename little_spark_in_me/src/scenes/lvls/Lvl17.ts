@@ -18,5 +18,4 @@ export const lvl17: LvlConfig = {
             boundaries: { left: 660, right: 1160, y: 50 },
         },
     ],
-    next: state => state.rest ? 'BadEnding' : 'lvl18',
 };

@@ -10,6 +10,7 @@ export class Choice extends Scene
     norest : Phaser.GameObjects.Text;
     level: string;
     playerUsedSpark: boolean;
+    playerSparkCount: number;
     playerMadeRest: boolean;
     playerWasOnWeak: boolean;
 
@@ -22,6 +23,7 @@ export class Choice extends Scene
     {
         this.level = data.lvl;
         this.playerUsedSpark = data.usedSpark ? data.usedSpark :  false;
+        this.playerSparkCount = data.sparkCount ?? 0;
         this.playerMadeRest = data.rest ? data.rest : false;
         this.playerWasOnWeak = data.wasOnWeak ? data.wasOnWeak : false
     }
@@ -81,6 +83,7 @@ export class Choice extends Scene
 
                 this.scene.start('lvl16', {
                     usedSpark: this.playerUsedSpark,
+                    sparkCount: this.playerSparkCount,
                     rest: true,
                     wasOnWeak: this.playerWasOnWeak
                 });
@@ -131,6 +134,7 @@ export class Choice extends Scene
 
                 this.scene.start('lvl16', {
                     usedSpark: this.playerUsedSpark,
+                    sparkCount: this.playerSparkCount,
                     rest: false,
                     wasOnWeak: this.playerWasOnWeak
                 });

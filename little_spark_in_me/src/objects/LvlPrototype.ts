@@ -24,6 +24,7 @@ export class LvlPrototype extends Scene
 {
     playerCanMove: boolean = true;
     playerUsedSpark: boolean;
+    playerSparkCount: number;
     playerMadeRest: boolean;
     playerWasOnWeak: boolean;
     platforms: Physics.Arcade.StaticGroup;
@@ -39,6 +40,7 @@ export class LvlPrototype extends Scene
     init (data: Partial<LvlState>)
     {
         this.playerUsedSpark = data.usedSpark ?? false;
+        this.playerSparkCount = data.sparkCount ?? 0;
         this.playerMadeRest = data.rest ?? false;
         this.playerWasOnWeak = data.wasOnWeak ?? false;
     }
@@ -83,6 +85,7 @@ export class LvlPrototype extends Scene
     private get state(): LvlState {
         return {
             usedSpark: this.playerUsedSpark,
+            sparkCount: this.playerSparkCount,
             rest: this.playerMadeRest,
             wasOnWeak: this.playerWasOnWeak
         }
@@ -134,6 +137,7 @@ export class LvlPrototype extends Scene
         if (!this.playerCanMove || !canUseSpark) return 
 
         this.playerUsedSpark = true;
+        this.playerSparkCount++;
 
         this.playerCanMove = false
 

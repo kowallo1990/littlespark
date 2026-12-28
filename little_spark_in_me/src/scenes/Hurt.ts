@@ -9,6 +9,7 @@ export class Hurt extends Scene
     continue : Phaser.GameObjects.Text;
     level: string;
     playerUsedSpark: boolean;
+    playerSparkCount: number;
     playerMadeRest: boolean;
     playerWasOnWeak: boolean;
 
@@ -21,6 +22,7 @@ export class Hurt extends Scene
     {
         this.level = data.lvl;
         this.playerUsedSpark = data.usedSpark ? data.usedSpark :  false;
+        this.playerSparkCount = data.sparkCount ?? 0;
         this.playerMadeRest = data.rest ? data.rest : false;
         this.playerWasOnWeak = data.wasOnWeak ? data.wasOnWeak : false
     }
@@ -78,6 +80,7 @@ export class Hurt extends Scene
 
                 this.scene.start(this.level, {
                     usedSpark: this.playerUsedSpark,
+                    sparkCount: this.playerSparkCount,
                     rest: this.playerMadeRest,
                     wasOnWeak: this.playerWasOnWeak
                 });

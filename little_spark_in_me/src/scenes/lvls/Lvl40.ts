@@ -1,5 +1,8 @@
 import { LvlConfig } from '../../objects/LvlConfig';
 
+// More uses of the spark up to this point lead to the bad ending
+const MAX_SPARK_COUNT = 120;
+
 export const lvl40: LvlConfig = {
     sparkTime: state => state.rest ? 700 : 1200,
     platforms: [
@@ -27,4 +30,5 @@ export const lvl40: LvlConfig = {
             lapTime: 3500,
         },
     ],
+    next: state => state.sparkCount > MAX_SPARK_COUNT ? 'BadEnding' : 'lvl41',
 };

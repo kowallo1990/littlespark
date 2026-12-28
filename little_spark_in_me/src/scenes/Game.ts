@@ -72,7 +72,8 @@ export class Game extends Scene
 
             this.continue.once('pointerdown', () => {
 
-                this.scene.start('lvl1');
+                // Without data Phaser would reuse the state from the previous game
+                this.scene.start('lvl1', {});
     
             });
         }, 12000)
