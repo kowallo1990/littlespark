@@ -10,4 +10,21 @@ export const lvl40: LvlConfig = {
     spikes: [
         { x: 1060, y: 50, repeat: 6, stepX: 100 },
     ],
+    enemies: [
+        {
+            type: 'enemy_ground_horizontal',
+            x: 600,
+            y: 100,
+            speed: 200,
+            boundaries: { left: 300, right: 1000, y: 50 },
+        },
+        {
+            type: 'enemy_flying',
+            x: 1550,
+            y: 520,
+            axisX: 300,
+            axisY: 400,
+            lapTime: 3500,
+        },
+    ],
 };
