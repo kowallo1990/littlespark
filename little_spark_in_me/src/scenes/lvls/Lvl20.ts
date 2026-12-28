@@ -15,7 +15,7 @@ export const lvl20: LvlConfig = {
             type: 'enemy_ground_vertical',
             x: 1400,
             startY: 60,
-            endY: 150,
+            endY: 250,
             speed: 120,
         },
     ]
