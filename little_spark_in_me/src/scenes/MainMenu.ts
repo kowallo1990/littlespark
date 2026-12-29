@@ -104,5 +104,7 @@ export class MainMenu extends Scene
             this.scene.start('Controls');
 
         });
+
+        addButton(this, GAME_WIDTH/2, this.controls.y + 60, 'Credits', () => this.scene.start('Credits'));
     }
 }
