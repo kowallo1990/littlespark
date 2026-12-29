@@ -1,7 +1,7 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
 import { Enemy } from './Enemy';
 import { LvlConfig, LvlEnemyConfig, LvlState, PlatformConfig, Position, Row } from './LvlConfig';
-import { Input, Physics, Scene, Types } from 'phaser';
+import { Input, Physics, Scene, Scenes, Types } from 'phaser';
 
 const LINE_COLOR = 0xff0000;
 const LINE_THICKNESS = 10;
@@ -72,6 +72,26 @@ export class LvlPrototype extends Scene
 
         if (spikes.length) this.createSpikes(spikes);
         enemies.forEach(enemy => this.createEnemy(enemy));
+
+        this.playAmbient();
+    }
+
+    // One looped sound shared by all levels, so it goes on from the same moment in the next level.
+    // It is silent outside the levels and on the save screen (the level sleeps then).
+    private playAmbient() {
+        const ambient = this.sound.get('cave') ?? this.sound.add('cave', { loop: true });
+        const pause = () => { ambient.pause() };
+        const play = () => { if (!ambient.resume()) ambient.play() };
+
+        play();
+        this.events.on(Scenes.Events.SLEEP, pause);
+        this.events.on(Scenes.Events.WAKE, play);
+        this.events.once(Scenes.Events.SHUTDOWN, () => {
+            pause();
+            // Scene events outlive a restart of the scene
+            this.events.off(Scenes.Events.SLEEP, pause);
+            this.events.off(Scenes.Events.WAKE, play);
+        });
     }
 
     update ()

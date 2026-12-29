@@ -49,6 +49,9 @@ export class Preloader extends Scene
         this.load.image('enemy2_right', 'enemy2_right.png');
         this.load.image('enemy3', 'enemy3.png');
         this.load.image('enemy_boundary', 'enemy_boundary.png');
+
+        this.load.setPath('sounds');
+        this.load.audio('cave', 'stratosfearstudios-dripping-cave-535006.mp3');
     }
 
     create ()
