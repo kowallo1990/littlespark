@@ -11,6 +11,7 @@ export class SaveGame extends Scene
     state: LvlState;
     slots: GameObjects.Container[];
     message: GameObjects.Text;
+    dialog: GameObjects.Container | null;
 
     constructor ()
     {
@@ -22,6 +23,7 @@ export class SaveGame extends Scene
         this.level = data.level;
         this.state = data.state;
         this.slots = [];
+        this.dialog = null;
     }
 
     create ()
@@ -32,15 +34,30 @@ export class SaveGame extends Scene
         this.message = addLabel(this, GAME_WIDTH/2, 780, '', 30);
         this.showSlots();
 
-        addButton(this, GAME_WIDTH/2, 870, 'Back to game', () => {
-            this.scene.wake(this.levelKey);
-            this.scene.stop();
-        });
+        addButton(this, GAME_WIDTH/2, 870, 'Back to game', () => this.backToGame());
 
         addButton(this, GAME_WIDTH/2, 940, 'Main menu', () => {
             this.scene.stop(this.levelKey);
             this.scene.start('MainMenu');
         });
+
+        this.input.keyboard!.on('keydown-ESC', (event: KeyboardEvent) => {
+            if (event.repeat) return
+
+            event.stopPropagation(); // the level must not get the same press
+            if (this.dialog) this.closeDialog();
+            else this.backToGame();
+        });
+    }
+
+    private backToGame() {
+        this.scene.wake(this.levelKey);
+        this.scene.stop();
+    }
+
+    private closeDialog() {
+        this.dialog?.destroy();
+        this.dialog = null;
     }
 
     private get levelKey() {
@@ -66,18 +83,16 @@ export class SaveGame extends Scene
         const x = GAME_WIDTH/2;
         const y = GAME_HEIGHT/2;
 
-        const close = () => dialog.destroy();
-
-        const dialog = this.add.container(0, 0, [
+        this.dialog = this.add.container(0, 0, [
             // Interactive, so it blocks everything under the dialog
             this.add.rectangle(x, y, GAME_WIDTH, GAME_HEIGHT, 0x000000, 0.8).setInteractive(),
             this.add.rectangle(x, y, 1000, 320, 0x222222).setStrokeStyle(3, 0xffffff),
             addLabel(this, x, y - 60, `Are you sure you want to overwrite slot ${index + 1}?`, 34),
             addButton(this, x - 200, y + 70, 'Overwrite', () => {
-                close();
+                this.closeDialog();
                 this.save(index);
             }),
-            addButton(this, x + 200, y + 70, 'Cancel', close),
+            addButton(this, x + 200, y + 70, 'Cancel', () => this.closeDialog()),
         ]);
     }
 }

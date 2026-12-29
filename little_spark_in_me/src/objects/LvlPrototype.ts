@@ -58,7 +58,13 @@ export class LvlPrototype extends Scene
         this.constructTheSceene(typeof sparkTime === 'function' ? sparkTime(this.state) : sparkTime, canUseSpark);
 
         this.cursors = this.input.keyboard!.createCursorKeys();
-        this.input.keyboard!.on('keydown-ESC', () => this.pauseGame());
+        this.input.keyboard!.on('keydown-ESC', (event: KeyboardEvent) => {
+            // Holding the key would open and close the save screen in a loop
+            if (event.repeat) return
+
+            event.stopPropagation(); // the save screen must not get the same press
+            this.pauseGame();
+        });
         this.createPlatforms(platforms);
         this.player = this.createCharacter('player', this.config.player ?? DEFAULT_PLAYER);
         this.kid = this.createCharacter(kid.texture, kid);
