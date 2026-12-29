@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
 
 // With --dev-url=<url> (npm run electron:dev) load the Vite dev server,
@@ -21,7 +21,8 @@ function createWindow() {
         webPreferences: {
             contextIsolation: true,
             nodeIntegration: false,
-            sandbox: true
+            sandbox: true,
+            devTools: !app.isPackaged // only during development
         }
     });
 
@@ -35,7 +36,7 @@ function createWindow() {
         win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
     }
 
-    // F11 toggles fullscreen, F12 opens DevTools.
+    // F11 toggles fullscreen, F12 opens DevTools (not in the packaged game).
     win.webContents.on('before-input-event', (event, input) => {
         if (input.type !== 'keyDown') return;
         if (input.key === 'F11') {
@@ -49,6 +50,9 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+    // The default menu has shortcuts like Ctrl+R, which would reload the game
+    if (app.isPackaged) Menu.setApplicationMenu(null);
+
     createWindow();
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) createWindow();
