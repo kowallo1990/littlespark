@@ -22,7 +22,8 @@ const fromBottom = (y: number) => GAME_HEIGHT - y;
 
 export class LvlPrototype extends Scene
 {
-    playerCanMove: boolean = true;
+    playerCanMove: boolean;
+    private leaving: boolean; // the next scene is already starting
     playerUsedSpark: boolean;
     playerSparkCount: number;
     playerMadeRest: boolean;
@@ -39,6 +40,8 @@ export class LvlPrototype extends Scene
 
     init (data: Partial<LvlState>)
     {
+        this.playerCanMove = true;
+        this.leaving = false;
         this.playerUsedSpark = data.usedSpark ?? false;
         this.playerSparkCount = data.sparkCount ?? 0;
         this.playerMadeRest = data.rest ?? false;
@@ -55,6 +58,7 @@ export class LvlPrototype extends Scene
         this.constructTheSceene(typeof sparkTime === 'function' ? sparkTime(this.state) : sparkTime, canUseSpark);
 
         this.cursors = this.input.keyboard!.createCursorKeys();
+        this.input.keyboard!.on('keydown-ESC', () => this.pauseGame());
         this.createPlatforms(platforms);
         this.player = this.createCharacter('player', this.config.player ?? DEFAULT_PLAYER);
         this.kid = this.createCharacter(kid.texture, kid);
@@ -91,7 +95,16 @@ export class LvlPrototype extends Scene
         }
     }
 
+    // The level sleeps (no updates, no rendering) until the save screen wakes it up
+    private pauseGame() {
+        if (this.leaving) return
+
+        this.scene.launch('SaveGame', { level: this.lvlNumber, state: this.state });
+        this.scene.sleep();
+    }
+
     private goToNext() {
+        this.leaving = true;
         const { next = `lvl${this.lvlNumber + 1}` } = this.config;
 
         this.scene.start(typeof next === 'function' ? next(this.state) : next, this.state);
@@ -99,6 +112,7 @@ export class LvlPrototype extends Scene
 
     // The hurt scene sends the player back to this level
     private hurtPlayer(hurtScene: 'Hurt' | 'HurtEnemy') {
+        this.leaving = true;
         this.scene.start(hurtScene, { lvl: `lvl${this.lvlNumber}`, ...this.state });
     }
 
@@ -158,9 +172,10 @@ export class LvlPrototype extends Scene
             }
         });
 
-        setTimeout(() => {
+        // Scene clock, so it stops together with the paused level
+        this.time.delayedCall(time, () => {
             this.playerCanMove = true
-        }, time)
+        })
     }
 
     constructTheSceene(time: number, canUseSpark:boolean = true) {

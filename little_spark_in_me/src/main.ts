@@ -4,6 +4,8 @@ import { Game as MainGame } from './scenes/Game';
 import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import { Controls } from './scenes/Controls';
+import { SaveGame } from './scenes/SaveGame';
+import { LoadGame } from './scenes/LoadGame';
 import { Preloader } from './scenes/Preloader';
 import { Hurt } from './scenes/Hurt';
 import { HurtEnemy } from './scenes/HurtEnemy';
@@ -38,6 +40,8 @@ const config: Types.Core.GameConfig = {
         MainGame,
         GameOver,
         Controls,
+        SaveGame,
+        LoadGame,
         Hurt,
         HurtEnemy,
         Weaker,

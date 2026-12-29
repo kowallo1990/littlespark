@@ -1,4 +1,6 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
+import { hasSaves } from '../js/saves';
+import { addButton } from '../objects/menuUi';
 import { Scene, GameObjects } from 'phaser';
 
 export class MainMenu extends Scene
@@ -61,9 +63,15 @@ export class MainMenu extends Scene
 
         });
 
+        const canLoad = hasSaves();
+
+        if (canLoad) {
+            addButton(this, GAME_WIDTH/2, GAME_HEIGHT/2+60, 'Load Game', () => this.scene.start('LoadGame'));
+        }
+
         this.controls = this.make.text({
             x: GAME_WIDTH/2,
-            y: GAME_HEIGHT/2+60,
+            y: GAME_HEIGHT/2 + (canLoad ? 120 : 60),
             text: 'Controls',
             origin: { x: 0.5, y: 0.5 },
             style:  {
