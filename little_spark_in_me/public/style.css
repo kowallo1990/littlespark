@@ -13,3 +13,8 @@ body {
     justify-content: center;
     align-items: center;
 }
+
+/* Main menu, stretched to the whole window */
+#app.menu {
+    background: url(assets/menu.jpg) center / 100% 100% no-repeat;
+}

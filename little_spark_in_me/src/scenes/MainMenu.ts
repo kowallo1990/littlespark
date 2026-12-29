@@ -1,11 +1,10 @@
 import { GAME_WIDTH, GAME_HEIGHT } from '../js/common';
 import { hasSaves } from '../js/saves';
 import { addButton } from '../objects/menuUi';
-import { Scene, GameObjects } from 'phaser';
+import { Scene, Scenes, GameObjects } from 'phaser';
 
 export class MainMenu extends Scene
 {
-    background: GameObjects.Image;
     new: Phaser.GameObjects.Text;
     controls: Phaser.GameObjects.Text;
     title: GameObjects.Text;
@@ -17,15 +16,10 @@ export class MainMenu extends Scene
 
     create ()
     {
-        this.background = this.make.image({
-            x: GAME_WIDTH/2,
-            y: GAME_HEIGHT/2,
-            key: 'menu',
-            scale : {
-                x: 1,
-                y: 1
-            },
-        });
+        // The background is in style.css: the canvas is always 16:9, the page fills the whole window
+        const page = document.getElementById('app')!;
+        page.classList.add('menu');
+        this.events.once(Scenes.Events.SHUTDOWN, () => page.classList.remove('menu'));
 
         this.new = this.make.text({
             x: GAME_WIDTH/2,

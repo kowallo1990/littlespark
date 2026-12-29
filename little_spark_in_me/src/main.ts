@@ -26,7 +26,7 @@ const config: Types.Core.GameConfig = {
     width: GAME_WIDTH,
     height: GAME_HEIGHT,
     parent: 'game-container',
-    backgroundColor: 'black',
+    transparent: true, // the page is black, the main menu shows its background there
     physics: {
         default: "arcade",
     },
